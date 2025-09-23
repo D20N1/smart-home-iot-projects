@@ -1,6 +1,6 @@
 # 🏠 Smart Home & IoT Projects
 
-Ovaj repozitorijum sadrži moje lične i profesionalne IoT projekte fokusirane na **automatizaciju doma, energetsku efikasnost i ugrađene sisteme**.
+This repository is a collection of my personal and professional IoT projects focused on **home automation, energy efficiency, and embedded systems**.
 
 ## 📡 Projects
 
@@ -11,9 +11,7 @@ Ovaj repozitorijum sadrži moje lične i profesionalne IoT projekte fokusirane n
 
 ## 🎯 Purpose
 
-Ovi projekti demonstriraju:
-
-* **Embedded development** sa ESP32 (ESP-NOW, Ethernet, WiFi)
-* **MQTT integraciju** i Home Assistant Discovery
-* **Kontrolu svetla i zavesa**, senzorsku automatizaciju i nadzor uređaja
-* **Sigurnosne mehanizme**, debounce logiku i zaštitu motora/zavesa
+These projects demonstrate:
+- **Embedded development** with ESP32 (ESP-NOW, Ethernet, WiFi)
+- **MQTT integration** and Home Assistant discovery
+- **Smart lighting and blind control**
