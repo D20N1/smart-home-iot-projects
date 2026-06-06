@@ -1,6 +1,6 @@
 # 🏠 Smart Home & IoT Projects
 
-This repository is a collection of my personal and professional IoT projects focused on **home automation, energy efficiency, and embedded systems**.
+This repository is a collection of my personal and professional IoT projects focused on **home automation, energy efficiency, and embedded systems**. Using Arduino-IDE.
 
 ## 📡 Projects
 
