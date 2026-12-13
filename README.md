@@ -1,14 +1,14 @@
 # Smart Home IoT Projects
 
-ESP32-based home automation system: battery-powered remotes and room controllers talk to a central gateway over encrypted ESP-NOW, and the gateway connects everything to Home Assistant over MQTT.
+ESP32-based home automation system: a battery-powered remote and a blinds & sensor controller talk to a central gateway over encrypted ESP-NOW, and the gateway connects them to Home Assistant over MQTT.
 
 Written in C++ with the Arduino framework for ESP32.
 
 ## Architecture
 
 ```
- Battery remote (deep sleep)              Room controller
- 6 buttons, wakes on press                blinds motors, LED, HiFi relay,
+ Battery remote (deep sleep)              Blinds & sensor controller
+ 6 buttons, wakes on press                blinds motor, LED, HiFi relay,
           │                               DHT22, balcony door reed switch
           │ ESP-NOW (encrypted)                    │ ESP-NOW (encrypted)
           └──────────────┐          ┌──────────────┘
@@ -23,7 +23,7 @@ Written in C++ with the Arduino framework for ESP32.
 
 ### [Ethernet ↔ ESP-NOW Gateway](./ethernet-espnow-gateway)
 Central bridge between the ESP-NOW devices and Home Assistant.
-- Wired Ethernet (DM9051 over SPI) to the MQTT broker, so the ESP-NOW radio is free for the devices.
+- Connects to the MQTT broker over wired Ethernet (DM9051 over SPI).
 - Registers its entities with **Home Assistant MQTT discovery**: blinds, LED light, HiFi switch, balcony door sensor, temperature and humidity.
 - Turns HA commands into ESP-NOW messages and publishes state feedback back to HA.
 - Forwards button presses from the battery remote to other devices over MQTT.
@@ -31,9 +31,8 @@ Central bridge between the ESP-NOW devices and Home Assistant.
 **Tech:** ESP32, DM9051 Ethernet, ESP-NOW, MQTT (PubSubClient), ArduinoJson
 
 ### [ESP32 Blinds & Sensor Controller](./esp32-blinds-sensor-controller)
-Room controller that sits next to the blinds motor.
-- Drives the blinds motor up/down through MOSFETs, with a **60 s maximum run time** and a short cooldown between commands to protect the motor.
-- Switches an LED strip and a HiFi power relay.
+- Drives the blinds motor up/down through MOSFETs, with a **60 s maximum run time** and a 500 ms cooldown between commands.
+- Switches an LED and a HiFi power relay on and off.
 - Reports temperature and humidity (DHT22) every 15 minutes.
 - Monitors the balcony door with a debounced reed switch.
 - Sends state feedback to the gateway after every command.
@@ -50,14 +49,13 @@ Six-button remote that sleeps almost all the time.
 
 ## Setup
 
-Each project keeps its credentials, keys and MAC addresses in a `secrets.h` file that is **not** in this repository.
+Create your own `secrets.h` with your MQTT login, MAC addresses and encryption key.
 
 1. Open the project folder in Arduino IDE (ESP32 board package installed).
-2. Copy `secrets.h.example` to `secrets.h` in the same folder and fill in your own values.
-3. All devices must use the same 16-byte ESP-NOW encryption key.
-4. Build and flash.
+2. Add `secrets.h` to the same folder.
+3. Build and flash.
 
-Required libraries: `PubSubClient`, `ArduinoJson` (gateway), `DHT sensor library` (room controller).
+Libraries used: `PubSubClient` and `ArduinoJson` (gateway), `DHT.h` (blinds & sensor controller).
 
 ## License
 
