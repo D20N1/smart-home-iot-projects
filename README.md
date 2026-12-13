@@ -47,6 +47,40 @@ Six-button remote that sleeps almost all the time.
 
 **Tech:** ESP32 (LOLIN32), ESP-NOW, deep sleep
 
+## Next generation: ESP32-P4 Matter Hub
+*In development. Source code is not public.*
+
+The next version of the system is built around **Matter**, the vendor-neutral smart home standard, so devices appear directly in Home Assistant and other Matter controllers.
+
+```
+            Home Assistant (Matter controller)
+                        │ Ethernet
+                        ▼
+ ┌──────────────── ESP32-P4 hub ─────────────────┐
+ │ Matter node + OpenThread Border Router        │
+ │ doorbell (ES8311 audio) · 4 LED strips        │
+ └───────┬────────────────────────────┬──────────┘
+         │ UART (Spinel)              │ SDIO
+     ESP32-H2                     ESP32-C6
+   Thread radio                Wi-Fi radio
+         │                            │
+   Thread devices              ESP-NOW devices
+```
+
+**What it does**
+- Runs as a Matter node over wired Ethernet and as an OpenThread Border Router, with an ESP32-H2 as the Thread radio co-processor.
+- Doorbell: chime through an ES8311 audio codec plus a buzzer, reported to Matter as a switch event.
+- Drives four addressable LED strips (224 LEDs) as a Matter color light, with status effects for booting, commissioning and errors.
+- Receives ESP-NOW frames through the on-board ESP32-C6 and creates Matter endpoints by device type: light, blinds, plug, temperature, humidity and contact sensor. Intended for battery sensors that wake, send and go back to sleep.
+
+**Engineering notes**
+- All three GDMA channels are taken by Ethernet and SDIO, so the LED strips are driven by RMT without DMA.
+- Hardware tasks (LEDs, audio) run on core 0, the Matter stack on core 1.
+- Found and fixed a wrong MCLK ratio in the ES8311 codec driver.
+- Open issue: the link to the H2 radio occasionally resets during LED activity and recovers on its own in about a second. Power, task priority and core placement have been ruled out as causes.
+
+**Tech:** ESP32-P4, ESP32-H2, ESP32-C6, ESP-IDF, esp-matter, OpenThread, FreeRTOS, C++
+
 ## Setup
 
 Create your own `secrets.h` with your MQTT login, MAC addresses and encryption key.
